@@ -276,23 +276,24 @@ button {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  column-gap: 20px;
+  row-gap: 14px;
   width: 100%;
-  max-width: 128px;
+  max-width: 140px;
 }
 
 .icon-grid::before,
 .icon-grid::after {
   content: '';
   position: absolute;
-  left: 50%;
+  left: calc(50% - 4px);
   top: 50%;
   pointer-events: none;
   opacity: 0.48;
 }
 
 .icon-grid::before {
-  width: calc(100% - 18px);
+  width: calc(100% - 6px);
   height: 1px;
   transform: translate(-50%, -50%);
   background: repeating-linear-gradient(
@@ -998,6 +999,14 @@ button {
   border: none !important;
   outline: none !important;
   image-rendering: auto !important;
+}
+
+.leaflet-tile,
+.leaflet-tile-container,
+.leaflet-pane {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .leaflet-control-zoom {
